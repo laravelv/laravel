@@ -7,6 +7,8 @@ import db.sqlite
 pub struct ORM {
 mut:
 	db sqlite.DB
+pub mut:
+	tx_depth int
 }
 
 pub fn new_orm(path string) !ORM {
@@ -18,6 +20,12 @@ pub fn new_orm(path string) !ORM {
 
 pub fn (o ORM) exec_raw(sql_stmt string) ! {
 	o.db.exec(sql_stmt) or { return err }
+}
+
+// query_raw runs a statement and returns its rows, for callers outside this
+// module that need to read a result set without touching the private db field.
+pub fn (o ORM) query_raw(sql_stmt string) ![]sqlite.Row {
+	return o.db.exec(sql_stmt)!
 }
 
 pub fn (o ORM) create_table[T]() ! {

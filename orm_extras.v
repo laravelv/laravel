@@ -193,3 +193,22 @@ pub fn (mut f Factory) make() map[string]string {
 	out['sequence'] = '${f.sequence}'
 	return out
 }
+
+// with_state returns the next attribute map with overrides applied
+// (factory states: `admin`, `unverified`, ...). Base attributes stay pinned.
+pub fn (mut f Factory) with_state(overrides map[string]string) map[string]string {
+	mut out := f.make()
+	for k, val in overrides {
+		out[k] = val
+	}
+	return out
+}
+
+// times builds `n` sequential attribute maps (deterministic seed data).
+pub fn (mut f Factory) times(n int) []map[string]string {
+	mut out := []map[string]string{}
+	for _ in 0 .. n {
+		out << f.make()
+	}
+	return out
+}

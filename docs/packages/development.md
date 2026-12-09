@@ -27,7 +27,7 @@ the qualifier stays the leaf name:
 ```sh
 mkdir -p .vmodules/laravelv
 git clone https://github.com/laravelv/cache .vmodules/laravelv/cache
-git -C .vmodules/laravelv/cache checkout v0.5.0
+git -C .vmodules/laravelv/cache checkout v0.6.0
 ```
 
 ```v
@@ -41,12 +41,12 @@ c.put('k', 'v', 60)
 
 Early on the split was deliberately deferred: atomic refactors beat
 cross-repo churn (~3k LOC framework), one CI pipeline guarded every module,
-and modules compiled together with no version-skew. Each package has now
-grown its own release cadence (`v0.1.0` tags) and moved out with its API
+and modules compiled together with no version-skew. The packages are tagged
+in lockstep with the framework (`v0.6.0` now) and moved out with their API
 unchanged — only the import path gained the `laravelv.` prefix.
 
 The framework still bundles in-tree implementations of the same concerns,
-so the skeleton works with zero extra installs (`import laravel` only).
+so the skeleton works with zero extra installs (`import laravelv.laravel` only).
 Reach for a standalone `laravelv.*` repo when you want one concern without
 the framework, or need to pin it independently.
 
@@ -86,5 +86,5 @@ pub fn (p AppServiceProvider) register(mut app laravel.Application) {
 }
 ```
 
-Next: [Architecture](../packages/container.md) · [Roadmap](https://github.com/laravelv/laravel/blob/main/docs/roadmap.md)
+Next: [Architecture](../packages/container.md) · [Roadmap](https://github.com/laravelv/skeleton/blob/main/docs/roadmap.md)
 

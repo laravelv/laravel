@@ -25,7 +25,7 @@ v -check main.v
 **From the installer (recommended, requires V — https://vlang.io):**
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/laravelv/laravel/main/installer.vsh -o installer.vsh
+curl -fsSL https://raw.githubusercontent.com/laravelv/skeleton/main/installer.vsh -o installer.vsh
 v run installer.vsh my-app
 cd my-app
 ```
@@ -33,7 +33,7 @@ cd my-app
 **From a source checkout:**
 
 ```sh
-git clone https://github.com/laravelv/laravel.git
+git clone https://github.com/laravelv/skeleton.git
 cd laravel
 v run . new my-app
 cd my-app
@@ -43,6 +43,22 @@ The scaffold is a copy of the framework tree with `v.mod` renamed to your projec
 
 > [!TIP]
 > Project names must be simple directory names. `..`, `/`, and `\` are rejected.
+
+## Framework Module
+
+Apps import the framework as `import laravelv.laravel`, so the module must live
+at `~/.vmodules/laravelv/laravel`. The installer clones it there on first use.
+You can also install it yourself:
+
+```sh
+v install laravelv.laravel          # from VPM, once published
+# or pin a version:
+v install laravelv.laravel@0.6.0
+```
+
+The app's `v.mod` lists it as a dependency, so `v install` inside the project
+installs the framework too. Without it, `import laravelv.laravel` fails to
+resolve.
 
 ## Running the Application
 

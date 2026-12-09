@@ -17,7 +17,7 @@ Add fields to `services.Services` in `services/` and construct them in
 ```v
 module services
 
-import laravel
+import laravelv.laravel
 
 pub struct Services {
 pub:

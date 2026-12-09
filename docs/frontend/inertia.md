@@ -40,7 +40,7 @@ the stable `field reason` text format. See
 
 > **Status:** page payloads and versioning exist today; server-side
 > rendering, deferred props, and live props follow the Inertia adapter as
-> it grows. Check the [roadmap](https://github.com/laravelv/laravel/blob/main/docs/roadmap.md)
+> it grows. Check the [roadmap](https://github.com/laravelv/skeleton/blob/main/docs/roadmap.md)
 > before promising SSR.
 
 Next: [Vite](vite.md) · [Templates](templates.md) · [Testing](../digging-deeper/testing.md)

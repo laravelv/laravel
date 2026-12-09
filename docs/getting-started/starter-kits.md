@@ -22,16 +22,16 @@ my-app/
 ## From the Skeleton
 
 ```sh
-git clone https://github.com/laravelv/laravel my-app
+git clone https://github.com/laravelv/skeleton my-app
 cd my-app
 mkdir -p ~/.vmodules
-git clone https://github.com/laravelv/framework ~/.vmodules/laravel
-git -C ~/.vmodules/laravel checkout v0.5.0
+git clone https://github.com/laravelv/laravel ~/.vmodules/laravelv/laravel
+git -C ~/.vmodules/laravelv/laravel checkout v0.6.0
 v test tests/   # 11 files, all green
 v run .         # serve on :8080
 ```
 
-Pin the framework version from the [framework guide](https://github.com/laravelv/laravel/blob/main/docs/framework.md) —
+Pin the framework version from the [framework guide](https://github.com/laravelv/skeleton/blob/main/docs/framework.md) —
 the skeleton CI pins the same tag.
 
 ## From Scratch with `v new`

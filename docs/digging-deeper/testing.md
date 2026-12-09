@@ -19,7 +19,7 @@ v test tests/http_test.v # one file
 `test_request(app, method, url, data)` builds a `veb` request and renders it through `App`:
 
 ```v
-import laravel
+import laravelv.laravel
 import bootstrap
 
 fn test_tasks_index() {

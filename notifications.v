@@ -11,6 +11,11 @@ mut:
 }
 
 // DatabaseChannel stores notifications in memory for the database channel.
+//
+// SINGLE-PROCESS SCOPE: items vanish on restart and are invisible to other
+// processes. Production deployments must persist to a database table;
+// this type keeps the fan-out contract (`send/for_user/unread_count/mark_read`)
+// so a persistent backend can replace it without changing callers.
 pub struct DatabaseChannel {
 mut:
 	items []DbNotification

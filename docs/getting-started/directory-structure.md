@@ -45,8 +45,8 @@ my-app/
 ```
 
 The framework core (`laravel` module, from
-[`laravelv/framework`](https://github.com/laravelv/framework)) is consumed
-via `.vmodules/laravel` — it is not a directory in the app.
+[`laravelv/laravel`](https://github.com/laravelv/laravel)) is consumed
+via `.vmodules/laravelv/laravel` — it is not a directory in the app.
 
 ## Mapping to Laravel Go
 

@@ -111,6 +111,10 @@ pub fn (mut c JobChain) run(mut app Application) {
 
 // RateLimiter allows `max_attempts` acquisitions per `window_seconds`
 // using a Cache backend. Keys are typically `user:<id>` or `ip:<addr>`.
+//
+// SINGLE-PROCESS SCOPE: backed by the given `&Cache`, counters are not
+// shared across processes or hosts. Use a Redis-backed counter for
+// multi-instance login/endpoint throttling in production.
 pub struct RateLimiter {
 mut:
 	cache &Cache

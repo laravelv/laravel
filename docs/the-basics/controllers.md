@@ -16,7 +16,7 @@ directory, e.g. `handlers/task/task.v` (`module task`).
 module task
 
 import veb
-import laravel
+import laravelv.laravel
 import models
 
 pub fn index(mut ctx laravel.Context) veb.Result {

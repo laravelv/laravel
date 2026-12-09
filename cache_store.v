@@ -131,8 +131,16 @@ pub fn (mut t TaggedCache) flush_tag() {
 	}
 }
 
-// CacheLock is an atomic-style in-memory lock backed by Cache.
+// CacheLock is a SINGLE-PROCESS in-memory lock backed by Cache.
 // `acquire` succeeds only when no live lock exists; always `release`.
+//
+// NOT DISTRIBUTED: `acquire` is a non-atomic check-then-set. Two processes
+// (or two hosts) can both observe "free" and both proceed — never use this
+// to exclude queue workers, schedulers, or migrations across processes.
+// It is suitable for in-process mutual exclusion in tests and single-process
+// apps only. A Redis-backed lock with atomic SET NX + unique owner tokens +
+// Lua-compared release is required for distributed use (tracked in
+// WORKSPACE_PROGRESS.md).
 pub struct CacheLock {
 pub:
 	key     string

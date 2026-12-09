@@ -1,0 +1,37 @@
+name: Security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install V 0.5.2 (prebuilt)
+        run: |
+          curl -fsSL -o /tmp/v_linux.zip https://github.com/vlang/v/releases/download/0.5.2/v_linux.zip
+          rm -rf "$HOME/vlang" && mkdir -p "$HOME/vlang"
+          unzip -q /tmp/v_linux.zip -d "$HOME/vlang"
+          if [ -x "$HOME/vlang/v/v" ]; then echo "$HOME/vlang/v" >> "$GITHUB_PATH"; else echo "$HOME/vlang" >> "$GITHUB_PATH"; fi
+      - name: Security regression tests
+        run: v test auth_security_test.v session_security_test.v
+      - name: Secret-leak scan (committed credentials, private keys)
+        run: |
+          set -e
+          # Real secrets must come from the environment, never from the tree.
+          ! grep -rnE 'AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY|xox[bap]-|ghp_[A-Za-z0-9]{20,}' --include='*.v' --include='*.md' --include='*.json' --include='*.yml' . || (echo 'possible committed secret' && exit 1)
+          # Hardcoded password assignments outside tests, redaction logic, and
+          # env/config passthrough. Flags only quoted literals ANDed to a
+          # password-ish key (struct literals like `password: 'x'`).
+          ! grep -rnE 'password[^=:]*[:=][ ]*.+' --include='*.v' . | grep -v '_test\.v' | grep -v 'redact' | grep -v 'env_or' | grep -v 'config\.' | grep -v 'c\.password' | grep -v 'secret' || (echo 'possible hardcoded password' && exit 1)
+      - name: Forbidden crypto patterns
+        run: |
+          set -e
+          # No static signing secrets, no predictable token shapes.
+          ! grep -rn "laravel-v'" --include='*.v' . || (echo 'legacy static token secret still referenced in code' && exit 1)
+          ! grep -rnE "rand\.u64_in_range\(0, 9999" --include='*.v' . || (echo 'weak token randomness' && exit 1)

@@ -18,7 +18,7 @@ executed in order by `run_all()`:
 // database/seeders/task_seeder.v
 module seeders
 
-import laravel
+import laravelv.laravel
 import models
 
 pub fn seed_tasks(mut orm laravel.ORM) ! {

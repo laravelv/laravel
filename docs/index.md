@@ -11,7 +11,7 @@ hero:
       link: /getting-started/installation
     - theme: alt
       text: View on GitHub
-      link: https://github.com/laravelv/laravel
+      link: https://github.com/laravelv/skeleton
 
 features:
   - title: Explicit by design
@@ -65,8 +65,8 @@ concern:
 
 | Repo | Import | What it is |
 | ---- | ------ | ---------- |
-| [laravelv/laravel](https://github.com/laravelv/laravel) | — (app skeleton) | `bootstrap/`, `routes/`, `handlers/`, `models/`, `providers/`, `commands/`, tests |
-| [laravelv/framework](https://github.com/laravelv/framework) | `import laravel` | Reusable `laravel` module — container, router, ORM, validation, cache, auth, queues, and more (consumed via `.vmodules/laravel`) |
+| [laravelv/skeleton](https://github.com/laravelv/skeleton) | — (app skeleton) | `bootstrap/`, `routes/`, `handlers/`, `models/`, `providers/`, `commands/`, tests |
+| [laravelv/laravel](https://github.com/laravelv/laravel) | `import laravelv.laravel` | Reusable `laravel` module — container, router, ORM, validation, cache, auth, queues, and more (consumed via `.vmodules/laravelv/laravel`) |
 | [laravelv/validation](https://github.com/laravelv/validation) | `import laravelv.validation` | Pipe-rule validation engine + custom-rule registry |
 | [laravelv/cache](https://github.com/laravelv/cache) | `import laravelv.cache` | Memory, file, and tagged cache stores |
 | [laravelv/session](https://github.com/laravelv/session) | `import laravelv.session` | Session store |
@@ -80,7 +80,7 @@ concern:
 New apps start from the skeleton:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/laravelv/laravel/main/installer.vsh -o installer.vsh
+curl -fsSL https://raw.githubusercontent.com/laravelv/skeleton/main/installer.vsh -o installer.vsh
 v run installer.vsh my-app
 cd my-app && v run .
 ```

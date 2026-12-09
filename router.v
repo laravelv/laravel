@@ -233,7 +233,7 @@ pub fn (mut r Router) add_with(method string, path string, handler HandlerFn, mi
 
 // dispatch resolves and runs a route.
 pub fn (mut r Router) dispatch(mut ctx Context) veb.Result {
-	method := ctx.req.method.str()
+	method := router_method(ctx.req.method.str(), ctx.req.data)
 	path := request_path(ctx.req.url)
 	ctx.app = r.app
 	if method in r.exact {
@@ -371,6 +371,29 @@ fn normalize_path(path string) string {
 		p = p.trim_right('/')
 	}
 	return p
+}
+
+// router_method honors HTML form `_method` overrides: browsers only send
+// GET/POST, so `form_open` emits `<input name="_method" value="PUT">` and
+// dispatch routes it as PUT. Only PUT/PATCH/DELETE are accepted, and only
+// on POST bodies, so plain links and APIs are unaffected.
+fn router_method(actual string, body string) string {
+	if actual.to_upper() != 'POST' || body == '' {
+		return actual
+	}
+	for pair in body.split('&') {
+		kv := pair.split('=')
+		if kv.len != 2 {
+			continue
+		}
+		if kv[0].trim_space() == '_method' {
+			over := kv[1].trim_space().to_upper()
+			if over in ['PUT', 'PATCH', 'DELETE'] {
+				return over
+			}
+		}
+	}
+	return actual
 }
 
 fn request_path(url string) string {

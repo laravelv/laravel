@@ -14,7 +14,7 @@ the router and the config — mirroring Laravel Go's `func Web(route
 // routes/web.v
 module routes
 
-import laravel
+import laravelv.laravel
 import handlers.task
 import handlers.welcome
 
