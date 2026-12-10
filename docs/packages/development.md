@@ -27,7 +27,7 @@ the qualifier stays the leaf name:
 ```sh
 mkdir -p .vmodules/laravelv
 git clone https://github.com/laravelv/cache .vmodules/laravelv/cache
-git -C .vmodules/laravelv/cache checkout v0.6.0
+git -C .vmodules/laravelv/cache checkout v0.7.0
 ```
 
 ```v
@@ -42,7 +42,7 @@ c.put('k', 'v', 60)
 Early on the split was deliberately deferred: atomic refactors beat
 cross-repo churn (~3k LOC framework), one CI pipeline guarded every module,
 and modules compiled together with no version-skew. The packages are tagged
-in lockstep with the framework (`v0.6.0` now) and moved out with their API
+in lockstep with the framework (`v0.7.0` now) and moved out with their API
 unchanged — only the import path gained the `laravelv.` prefix.
 
 The framework still bundles in-tree implementations of the same concerns,

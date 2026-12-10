@@ -17,7 +17,7 @@ V resolves this module from `.vmodules`. Pin a version next to your app:
 ```sh
 mkdir -p .vmodules
 git clone https://github.com/laravelv/laravel .vmodules/laravelv/laravel
-git -C .vmodules/laravelv/laravel checkout v0.6.0
+git -C .vmodules/laravelv/laravel checkout v0.7.0
 ```
 
 Then `import laravelv.laravel` in your code. No registry, no globals — the directory
