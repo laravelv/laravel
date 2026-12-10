@@ -18,6 +18,13 @@ jobs:
           rm -rf "$HOME/vlang" && mkdir -p "$HOME/vlang"
           unzip -q /tmp/v_linux.zip -d "$HOME/vlang"
           if [ -x "$HOME/vlang/v/v" ]; then echo "$HOME/vlang/v" >> "$GITHUB_PATH"; else echo "$HOME/vlang" >> "$GITHUB_PATH"; fi
+      - name: Install framework packages
+        run: |
+          mkdir -p "$HOME/.vmodules/laravelv"
+          for p in session workflows mail filesystem broadcasting validation; do
+            rm -rf "$HOME/.vmodules/laravelv/$p"
+            git clone "https://github.com/laravelv/$p" "$HOME/.vmodules/laravelv/$p"
+          done
       - name: Security regression tests
         run: v test auth_security_test.v session_security_test.v
       - name: Secret-leak scan (committed credentials, private keys)

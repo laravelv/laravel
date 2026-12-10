@@ -20,6 +20,13 @@ jobs:
           if [ -x "$HOME/vlang/v/v" ]; then echo "$HOME/vlang/v" >> "$GITHUB_PATH"; else echo "$HOME/vlang" >> "$GITHUB_PATH"; fi
       - name: Check V
         run: v version
+      - name: Install framework packages
+        run: |
+          mkdir -p "$HOME/.vmodules/laravelv"
+          for p in session workflows mail filesystem broadcasting validation; do
+            rm -rf "$HOME/.vmodules/laravelv/$p"
+            git clone "https://github.com/laravelv/$p" "$HOME/.vmodules/laravelv/$p"
+          done
       - name: Format check
         run: v fmt -l .
       - name: Vet
