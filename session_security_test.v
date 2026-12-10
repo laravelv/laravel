@@ -101,6 +101,7 @@ fn test_log_redaction() {
 }
 
 fn test_filesystem_jail() {
+	os.mkdir_all('storage/app/jailtest') or {}
 	f := new_filesystem('storage/app/jailtest')
 	f.put('ok.txt', 'hi') or { panic(err) }
 	assert (f.get('ok.txt') or { '' }) == 'hi'
