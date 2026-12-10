@@ -10,7 +10,7 @@ import x.json2
 // Broadcasting: channel authorization + event fan-out.
 //
 // This module is the COMPLETE server-side contract; the thin WebSocket
-// transport lives in `laravelv/broadcasting` (standalone) and `websocket.v`
+// transport lives in `laravelv/broadcast` (standalone) and `websocket.v`
 // here. Do not treat a bare WebSocket server as a broadcasting platform:
 // without channel auth, any client subscribes to anything, and without
 // fan-out, events never leave the process.

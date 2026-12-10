@@ -18,7 +18,7 @@ extracted package is versioned independently and imported under the
 | session | `import laravelv.session` | [laravelv/session](https://github.com/laravelv/session) |
 | filesystem | `import laravelv.filesystem` | [laravelv/filesystem](https://github.com/laravelv/filesystem) |
 | mail | `import laravelv.mail` | [laravelv/mail](https://github.com/laravelv/mail) |
-| broadcasting | `import laravelv.broadcasting` | [laravelv/broadcasting](https://github.com/laravelv/broadcasting) |
+| broadcast | `import laravelv.broadcast` | [laravelv/broadcast](https://github.com/laravelv/broadcast) |
 | workflows | `import laravelv.workflows` | [laravelv/workflows](https://github.com/laravelv/workflows) |
 
 Install a package next to your project and import it by its full path —

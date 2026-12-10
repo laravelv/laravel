@@ -32,7 +32,7 @@ lives in `laravelv/skeleton` and nowhere else.
 - Org layout: the framework repo is `laravelv/laravel` and the skeleton is
   `laravelv/skeleton` (renamed from `laravelv/framework` and `laravelv/laravel`).
 - Feature packages are canonical: `session`, `cache`, `mail`, `validation`,
-  `workflows`, `filesystem`, `broadcasting`, `fuse`. The framework imports
+  `workflows`, `filesystem`, `broadcast`, `fuse`. The framework imports
   them instead of keeping mirrored copies.
 - Dependency direction after the split: app → framework → packages. Packages
   never import the framework; package facades that need the container move to
@@ -42,7 +42,7 @@ lives in `laravelv/skeleton` and nowhere else.
 - Migration order: path/import change first, then one feature at a time
   (session first), keeping the whole suite green between steps.
 - Split status (2026-12): canonical in packages: `session` (value + codec),
-  `workflows`, `mail`, `filesystem`, `broadcasting` (WebSocket server),
+  `workflows`, `mail`, `filesystem`, `broadcast` (WebSocket server),
   `validation`, `fuse` core. The framework keeps integration adapters:
   session stores and flash/form helpers, Fuse queue middleware/commands/status
   page.
