@@ -20,13 +20,10 @@ fn test_auth_token_forgery_rejected() {
 	a := new_auth_with_secret('test-secret-0123456789abcdef', '', '', 3600)
 	token := a.issue_token('amina')
 	parts := token.split('.')
-	// Flip the last character of the signature.
+	// Flip the FIRST character: the last base64 char can carry only padding
+	// bits, so changing it may decode to the same signature bytes.
 	mut bad_sig := parts[4]
-	bad_sig = if bad_sig.ends_with('A') {
-		bad_sig[..bad_sig.len - 1] + 'B'
-	} else {
-		bad_sig[..bad_sig.len - 1] + 'A'
-	}
+	bad_sig = if bad_sig[0] == `A` { 'B' + bad_sig[1..] } else { 'A' + bad_sig[1..] }
 	bad := '${parts[0]}.${parts[1]}.${parts[2]}.${parts[3]}.${bad_sig}'
 	assert !a.check_token(bad)
 	// Tampered subject keeps a valid shape but must fail the MAC.
