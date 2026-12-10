@@ -20,6 +20,18 @@ pub fn test_request_with_headers(app &Application, method string, url string, da
 		url:    url
 		data:   data
 	}
+	// veb normally fills query from the URL; tests dispatch without veb, so
+	// parse it here for handlers that read ctx.query.
+	if query := url.all_after('?') {
+		if query != url && query != '' {
+			for pair in query.split('&') {
+				parts := pair.split('=')
+				if parts.len == 2 {
+					ctx.query[parts[0]] = parts[1]
+				}
+			}
+		}
+	}
 	for k, v in headers {
 		ctx.req.header.add_custom(k, v) or {}
 	}
