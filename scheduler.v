@@ -144,7 +144,9 @@ pub fn cron_matches(expr string, minute int, hour int, dom int, month int, dow i
 	values := [minute, hour, dom, month, if dow == 7 { 0 } else { dow }]
 	limits := [[0, 59], [0, 23], [1, 31], [1, 12], [0, 6]]
 	for i, p in parts {
-		if !cron_value_ok(p, values[i], limits[i][0], limits[i][1]) {
+		// Cron accepts 7 as Sunday; the clock reports Sunday as 0.
+		field := if i == 4 && p == '7' { '0' } else { p }
+		if !cron_value_ok(field, values[i], limits[i][0], limits[i][1]) {
 			return false
 		}
 	}

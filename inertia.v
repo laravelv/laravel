@@ -46,7 +46,7 @@ pub:
 	// deferred groups prop keys the client fetches on a second request
 	// (`X-Inertia-Partial-Data` + component match); merge_props lists keys
 	// the client appends to instead of replacing (scroll regions).
-	deferred   map[string][]string
+	deferred    map[string][]string
 	merge_props []string
 }
 

@@ -21,7 +21,7 @@ features:
   - title: Statically typed
     details: Handler signatures, service accessors, and Validatable models are checked at compile time. V catches what other frameworks leave for production.
   - title: Fast by construction
-    details: veb-powered HTTP, in-process dispatch for tests, and a stock V 0.5.2 CI loop that keeps every commit green.
+    details: veb-powered HTTP, in-process dispatch for tests, and a stock V 0.5.3 CI loop that keeps every commit green.
 ---
 
 ## New here?

@@ -388,8 +388,10 @@ pub fn (mut m SessionManager) start(cookie_value string) Session {
 			if stored := m.store.read(s.sid) {
 				return stored
 			}
-			// Signed but unknown (rotated store, GC): honor the payload.
-			return s
+			// The store is authoritative: a missing record means the session
+			// was destroyed, expired, or garbage-collected. Honoring the signed
+			// payload here would resurrect logged-out sessions.
+			return new_session()
 		}
 	}
 	return new_session()
@@ -479,7 +481,8 @@ pub fn age_flash(mut s Session) {
 
 // get_flash reads a visible flash value (none when missing/consumed).
 pub fn get_flash(s Session, key string) ?string {
-	return s.values['_flash.' + key]
+	value := s.values['_flash.' + key] or { return none }
+	return value
 }
 
 // flash_input stages every submitted field for redisplay after a failed
@@ -497,7 +500,8 @@ pub fn old_input(s Session, key string, default_ string) string {
 
 // field_error returns the validation message for a field, if any.
 pub fn field_error(errors map[string]string, field string) ?string {
-	return errors[field]
+	message := errors[field] or { return none }
+	return message
 }
 
 // has_error reports whether a field failed validation.

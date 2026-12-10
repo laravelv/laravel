@@ -67,8 +67,10 @@ fn redact_key_value(s string, key string) string {
 		mut sep_len := rest.len - trimmed.len
 		if trimmed.starts_with('=') || trimmed.starts_with(':') {
 			sep_len += 1
-			mut val := trimmed[1..].trim_left(' \t"')
-			quote := trimmed[1..].trim_left(' \t').starts_with('"')
+			val_rest := trimmed[1..]
+			ws_len := val_rest.len - val_rest.trim_left(' \t').len
+			mut val := val_rest.trim_left(' \t"')
+			quote := val_rest.trim_left(' \t').starts_with('"')
 			// `Authorization: Bearer <cred>` / `authorization=Bearer x`: the
 			// scheme word is not the secret — redact through the credential.
 			if val.to_lower().starts_with('bearer ') {
@@ -78,7 +80,9 @@ fn redact_key_value(s string, key string) string {
 					cend++
 				}
 				if cend > 0 {
-					head := out[..after + sep_len]
+					// Keep the separator's whitespace so `Authorization: Bearer x`
+					// keeps its space.
+					head := out[..after + sep_len + ws_len]
 					tail := rest_cred[cend..]
 					out = head + 'Bearer [redacted]' + tail
 					lower = out.to_lower()
@@ -104,7 +108,10 @@ fn redact_key_value(s string, key string) string {
 				end = best
 			}
 			if end > 0 {
-				head := out[..after + sep_len]
+				// A quoted value keeps its opening quote; an unquoted one
+				// collapses the whitespace after the separator.
+				quote_len := if quote { 1 } else { 0 }
+				head := out[..after + sep_len + quote_len]
 				tail := val[end..]
 				out = head + '[redacted]' + tail
 				lower = out.to_lower()
@@ -119,19 +126,21 @@ fn redact_key_value(s string, key string) string {
 
 fn redact_bearer(s string) string {
 	mut out := s
+	mut search_from := 0
 	for {
 		lower := out.to_lower()
-		pos := lower.index('bearer ') or { break }
+		pos := lower.index_after('bearer ', search_from) or { break }
 		start := pos + 7
 		mut end := start
 		for end < out.len && out[end] != ` ` && out[end] != `\t` && out[end] != `;` && out[end] != `,` && out[end] != `"` {
 			end++
 		}
-		if end > start {
+		// Skip a credential that was already redacted by the key=value pass;
+		// otherwise the replacement would match itself forever.
+		if end > start && out[start..end] != '[redacted]' {
 			out = out[..start] + '[redacted]' + out[end..]
-		} else {
-			break
 		}
+		search_from = start
 	}
 	return out
 }
@@ -146,6 +155,7 @@ pub fn (mut l Logger) log(at LogLevel, msg string) {
 		eprint(line)
 		return
 	}
+	os.mkdir_all(os.dir(l.path)) or {}
 	existing := os.read_file(l.path) or { '' }
 	os.write_file(l.path, existing + line) or {}
 }

@@ -44,11 +44,11 @@ task  := ctx.orm().find[models.Task](id) or { return ctx.not_found() }
 | ---- | ------ |
 | `orm.all[T]()` | Every row as `[]T` |
 | `orm.find[T](id)` | One row or `none` |
-| `orm.save[T](item)` | `INSERT` (one model type per binary on stock 0.5.2 — see below) |
+| `orm.save[T](item)` | `INSERT` (one model type per binary on stock 0.5.3 — see below) |
 | `orm.count(table)` | `SELECT count(*)` as `int` |
 | `orm.exec_raw(sql)` | Anything else (updates, deletes, joins) |
 
-> **Stock 0.5.2 note:** each generic `sql` query instantiates once per
+> **Stock 0.5.3 note:** each generic `sql` query instantiates once per
 > model type per binary. The canonical model uses `save[T]`/`all[T]`/
 > `find[T]`; extra models read and write through `exec_raw` and `count()`.
 > Escape interpolated strings (`.replace("'", "''")`) and `.int()` ids.

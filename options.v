@@ -18,7 +18,7 @@ pub:
 // `bootstrap.Options()`. There are no globals: providers, middleware, and
 // commands are listed here and consumed by `base_app` / `run`.
 //
-// NOTE (stock V 0.5.2): route files are deliberately NOT function values in
+// NOTE (stock V 0.5.3): route files are deliberately NOT function values in
 // this struct. Storing a cross-module `fn (mut r &Router, cfg &Config)` in a
 // struct field (or passing it as a fn argument) and calling it crashes at
 // runtime — only same-module locals and direct cross-module calls are safe.
@@ -29,7 +29,7 @@ pub:
 //
 // Middleware IS listed here: `MiddlewareDef` pairs a name with a
 // `MiddlewareFn`, the exact shape the router already dispatches on stock
-// 0.5.2 (see `Router.dispatch`). Only `fn (mut &T, ...)` values are affected
+// 0.5.3 (see `Router.dispatch`). Only `fn (mut &T, ...)` values are affected
 // by the indirect-call crash above — plain `MiddlewareFn` values in structs,
 // slices, and maps are proven safe.
 pub struct Options {
@@ -89,7 +89,7 @@ pub fn register_core(mut app Application, health string) {
 // v run . migrate       # run the migrate command
 // ```
 pub fn run(app &Application, opts Options) {
-	// NOTE: stock 0.5.2 miscompiles `mut` on `&Application` parameters in
+	// NOTE: stock 0.5.3 miscompiles `mut` on `&Application` parameters in
 	// this position (runtime crash in console dispatch), so the reference
 	// is rebound to a mutable local first. Same constraint family as the
 	// route-function values (see `bootstrap/app.v`).

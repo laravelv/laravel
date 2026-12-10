@@ -9,7 +9,7 @@ Create, configure, and run a Laravel V application in minutes.
 
 ## Requirements
 
-- V 0.5.2 or newer (`v version`)
+- V 0.5.3 or newer (`v version`)
 - A C compiler supported by V (`tcc`, `gcc`, or MSVC)
 - SQLite amalgamation available to your V toolchain
 

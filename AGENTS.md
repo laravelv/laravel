@@ -17,7 +17,7 @@ lives in `laravelv/skeleton` and nowhere else.
   laravel` on every file and never rename the module.
 - Root `_test.v` files use `module laravel` (they compile with the package
   under `v test .`).
-- Stock V 0.5.2 pinned: no map copies, `x.json2` with explicit options, no
+- Stock V 0.5.3 pinned: no map copies, `x.json2` with explicit options, no
   uppercase fn names, generic `sql` instantiated once per model type,
   **no cross-module fn values in struct fields or fn arguments** (runtime
   crash) — route files use direct calls; see `options.v` note.

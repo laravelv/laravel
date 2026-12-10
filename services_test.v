@@ -144,13 +144,30 @@ fn test_templates() {
 		panic(err)
 	}
 	v := new_view()
-	assert v.render_partial('tpl_row.html', {'name': 'a', 'n': '1'}) == '<li>a:1</li>'
-	rows := v.render_each('tpl_row.html', [{'name': 'a', 'n': '1'}, {'name': '<b>', 'n': '2'}])
+	assert v.render_partial('tpl_row.html', {
+		'name': 'a'
+		'n':    '1'
+	}) == '<li>a:1</li>'
+	rows := v.render_each('tpl_row.html', [{
+		'name': 'a'
+		'n':    '1'
+	}, {
+		'name': '<b>'
+		'n':    '2'
+	}])
 	assert rows == '<li>a:1</li><li>&lt;b&gt;:2</li>'
-	laid := v.render_layout('tpl_layout.html', '<p>x</p>', {'title': '<t>'})
+	laid := v.render_layout('tpl_layout.html', '<p>x</p>', {
+		'title': '<t>'
+	})
 	assert laid == '<html>&lt;t&gt;|<p>x</p></html>'
-	assert v.render_conditional('tpl_cond.html', {'show': '1', 'name': 'bo'}) == 'hi bobye'
-	assert v.render_conditional('tpl_cond.html', {'show': '', 'name': 'bo'}) == 'bye'
+	assert v.render_conditional('tpl_cond.html', {
+		'show': '1'
+		'name': 'bo'
+	}) == 'hi bobye'
+	assert v.render_conditional('tpl_cond.html', {
+		'show': ''
+		'name': 'bo'
+	}) == 'bye'
 	os.rm('resources/views/tpl_row.html') or {}
 	os.rm('resources/views/tpl_layout.html') or {}
 	os.rm('resources/views/tpl_cond.html') or {}
@@ -160,13 +177,17 @@ fn test_api_envelopes() {
 	mut app := new_application()
 	mut r := app.mut_router()
 	r.get('/ok', fn (mut ctx Context) veb.Result {
-		return api_data(mut ctx, {'id': json2.Any(7)})
+		return api_data(mut ctx, {
+			'id': json2.Any(7)
+		})
 	})
 	r.get('/paged', fn (mut ctx Context) veb.Result {
 		return api_paged[string](mut ctx, ['a', 'b'], 2, 2, 3)
 	})
 	r.get('/boom', fn (mut ctx Context) veb.Result {
-		return api_validation_failed(mut ctx, {'email': 'must be valid'})
+		return api_validation_failed(mut ctx, {
+			'email': 'must be valid'
+		})
 	})
 	r.get('/gone', fn (mut ctx Context) veb.Result {
 		return api_not_found(mut ctx, 'missing')
@@ -192,17 +213,17 @@ fn test_dsn_builders() {
 	assert pg.dsn().contains('sslmode=prefer')
 	pg.validate() or { panic(err) }
 	mut bad_pg := PostgresConfig{
-		host:   ''
-		port:   5432
+		host:    ''
+		port:    5432
 		sslmode: 'prefer'
 	}
 	mut failed := false
 	bad_pg.validate() or { failed = true }
 	assert failed
 	my := MysqlConfig{
-		host: 'db'
-		port: 3306
-		user: 'u'
+		host:   'db'
+		port:   3306
+		user:   'u'
 		dbname: 'd'
 	}
 	assert my.dsn() == 'u@tcp(db:3306)/d'

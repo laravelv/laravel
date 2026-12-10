@@ -156,7 +156,7 @@ r.delete('/tasks/:id', task.destroy)
 
 `r.resource(path, index, show, store, update, destroy)` remains for
 scaffolds: it registers exactly the table above (without names). Handlers
-are passed explicitly as values; on stock V 0.5.2 pass bound method values
+are passed explicitly as values; on stock V 0.5.3 pass bound method values
 directly as call arguments (storing them in variables mis-compiles).
 
 Web, API, and channel routes live in separate files mirroring Laravel Go:

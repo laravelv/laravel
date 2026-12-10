@@ -58,7 +58,7 @@ The full reusable `laravel` module (application code lives in the
 
 - This module imports nothing but the V standard library (`veb`, `os`, ...).
   It must never depend on a feature package — packages depend on it.
-- `V 0.5.2` pinned (stock `7647ce1`): no map copies, `x.json2` with explicit
+- `V 0.5.3` pinned: no map copies, `x.json2` with explicit
   options, no uppercase fn names, interface slices built with append.
 - `v fmt -w` touched files before committing.
 

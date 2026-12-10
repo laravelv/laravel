@@ -58,7 +58,7 @@ pub fn posts_store(mut ctx laravel.Context) veb.Result {
     }
     mut orm := ctx.orm()
     title := (data['title'] or { '' }).replace("'", "''")
-    // NOTE: stock V 0.5.2 instantiates each generic `sql` query once per
+    // NOTE: stock V 0.5.3 instantiates each generic `sql` query once per
     // model type per binary, so the second persisted model is written with
     // exec_raw (Task keeps save[T]).
     orm.exec_raw("insert into posts (title, body) values ('${title}', '')") or {

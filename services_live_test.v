@@ -17,7 +17,7 @@ fn test_smtp_live_delivery() {
 	if host == '' {
 		return
 	}
-	port := os.getenv('LARAVEL_V_SMTP_TEST_PORT').int()
+	mut port := os.getenv('LARAVEL_V_SMTP_TEST_PORT').int()
 	if port <= 0 {
 		port = 1025
 	}
@@ -37,7 +37,7 @@ fn test_s3_live_roundtrip() {
 	if endpoint == '' {
 		return
 	}
-	bucket := os.getenv('S3_TEST_BUCKET')
+	mut bucket := os.getenv('S3_TEST_BUCKET')
 	if bucket == '' {
 		bucket = 'laravelv-test'
 	}

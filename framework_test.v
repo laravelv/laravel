@@ -40,7 +40,9 @@ fn test_router_basics() {
 	mut app := new_application()
 	mut r := app.mut_router()
 	r.get('/ping', fn (mut ctx Context) veb.Result { return ctx.text('pong') })
-	r.get_named('/users/:id', fn (mut ctx Context) veb.Result { return ctx.text(ctx.param('id') or { '' }) }, 'users.show')
+	r.get_named('/users/:id', fn (mut ctx Context) veb.Result {
+		return ctx.text(ctx.param('id') or { '' })
+	}, 'users.show')
 	r.group('/admin', fn (mut g RouterGroup) {
 		g.middleware('auth')
 		g.get('/dash', fn (mut ctx Context) veb.Result { return ctx.text('dash') })
@@ -122,6 +124,7 @@ fn test_validatable_interface() {
 	bad.validate() or { failed = true }
 	assert failed
 }
+
 fn test_console_registry() {
 	mut console := new_console()
 	assert !console.has('hello')

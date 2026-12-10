@@ -32,7 +32,7 @@ pub fn run_all(mut orm laravel.ORM) ! {
 ```
 
 Statements are plain ORM calls, so seeders automatically follow the
-stock-0.5.2 rules (one generic `save[T]` type per binary — extra models go
+stock-0.5.3 rules (one generic `save[T]` type per binary — extra models go
 through `exec_raw`). See [Models](orm.md).
 
 ## Running Seeders

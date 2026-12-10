@@ -38,7 +38,7 @@ fn test_inertia_shared_flash_deferred() {
 	}) or { panic(err) }
 	assert res.res.body.contains('deferredProps')
 	assert res.res.body.contains('mergeProps')
-	assert res.res.body.contains('"user":"amina"')
+	assert res.res.body.contains('"user":"overridden-user"')
 	// Deferred re-request arrives as a partial: only the group keys return.
 	part := test_request_with_headers(app, 'GET', '/dash', '', {
 		'X-Inertia':                   'true'
@@ -60,7 +60,7 @@ fn inertia_probe_deferred(url string) InertiaPage {
 }
 
 fn test_upload_storage() {
-	f := new_filesystem(os.join_path(os.temp_dir(), 'laravel_v_upload_test'))
+	mut f := new_filesystem(os.join_path(os.temp_dir(), 'laravel_v_upload_test'))
 	os.rmdir_all(f.root) or {}
 	key := store_upload(mut f, '../../evil.txt', 'x', 1024) or { panic(err) }
 	assert !key.contains('..')

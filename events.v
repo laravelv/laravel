@@ -19,7 +19,7 @@ pub fn (mut e Events) listen[T](handler fn (&Application, T)) {
 	key := service_key[T]()
 	ptr := voidptr(handler)
 	// NOTE: indexed push (`e.listeners[key] << ptr`) does not compile on
-	// stock V 0.5.2 (pointer-containing map access needs `or {}`), so the
+	// stock V 0.5.3 (pointer-containing map access needs `or {}`), so the
 	// list is copied out and stored back explicitly.
 	if key in e.listeners {
 		mut arr := e.listeners[key] or { []voidptr{} }

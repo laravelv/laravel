@@ -57,7 +57,7 @@ pub fn (o ORM) find[T](id int) !T {
 	return res[0]
 }
 
-// count returns the row count for a table. It exists because stock V 0.5.2
+// count returns the row count for a table. It exists because stock V 0.5.3
 // instantiates each generic `sql` query once per model type per binary: the
 // canonical model (Task) uses `all[T]`/`find[T]`/`save[T]` while every extra
 // model reads and writes through plain SQL here.

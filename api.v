@@ -24,12 +24,16 @@ pub fn api_json(mut ctx Context, status http.Status, body string) veb.Result {
 
 // api_data wraps one object: `{"data": ...}` (200).
 pub fn api_data(mut ctx Context, data map[string]json2.Any) veb.Result {
-	return api_json(mut ctx, .ok, json2.encode({'data': json2.Any(data)}, json2.EncoderOptions{}))
+	return api_json(mut ctx, .ok, json2.encode({
+		'data': json2.Any(data)
+	}, json2.EncoderOptions{}))
 }
 
 // api_created wraps one object with 201.
 pub fn api_created(mut ctx Context, data map[string]json2.Any) veb.Result {
-	return api_json(mut ctx, .created, json2.encode({'data': json2.Any(data)}, json2.EncoderOptions{}))
+	return api_json(mut ctx, .created, json2.encode({
+		'data': json2.Any(data)
+	}, json2.EncoderOptions{}))
 }
 
 // api_list wraps an array: `{"data": [...], "meta": {"total": n}}` (200).
@@ -99,7 +103,11 @@ pub fn validation_errors(err_msg string) map[string]string {
 	rest := err_msg.all_after('validation: ')
 	field := rest.all_before(' ')
 	if field == '' || rest == '' {
-		return {'_': err_msg}
+		return {
+			'_': err_msg
+		}
 	}
-	return {field: rest.all_after(' ').trim_space()}
+	return {
+		field: rest.all_after(' ').trim_space()
+	}
 }
