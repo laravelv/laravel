@@ -33,18 +33,12 @@ fn test_session_codec_rejects() {
 	cookie := codec.issue(mut s)
 	parts := cookie.split('.')
 	// Tampered payload.
-	bad_payload := if parts[1].ends_with('A') {
-		parts[1][..parts[1].len - 1] + 'B'
-	} else {
-		parts[1][..parts[1].len - 1] + 'A'
-	}
+	// Flip the FIRST character: the last base64 char can carry only padding
+	// bits, so changing it may decode to the same bytes.
+	bad_payload := if parts[1][0] == `A` { 'B' + parts[1][1..] } else { 'A' + parts[1][1..] }
 	assert codec.restore('v1.${bad_payload}.${parts[2]}') == none
 	// Tampered signature.
-	bad_sig := if parts[2].ends_with('A') {
-		parts[2][..parts[2].len - 1] + 'B'
-	} else {
-		parts[2][..parts[2].len - 1] + 'A'
-	}
+	bad_sig := if parts[2][0] == `A` { 'B' + parts[2][1..] } else { 'A' + parts[2][1..] }
 	assert codec.restore('v1.${parts[1]}.${bad_sig}') == none
 	// Wrong secret, missing secret, garbage.
 	other := new_session_codec('different-secret', 3600)
